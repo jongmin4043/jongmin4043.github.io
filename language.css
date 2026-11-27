@@ -1,0 +1,159 @@
+/* Keep the English design unchanged; use native system typography in Korean. */
+html:lang(ko) {
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --mono: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+html:lang(ko) body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-height: 1.65;
+}
+
+html:lang(ko) :is(button, input, select, textarea, .lp-eyebrow, .lp-shell table, .lp-allocation, .lp-tooltip) {
+  font-family: var(--sans);
+}
+
+html:lang(ko) :is(h1, h2, h3, h4) {
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+html:lang(ko) :is(.hero h1 em, .contact h2 em, .detail-hero h1 em) {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+html:lang(ko) :is(.eyebrow, .section-label, .project-topline, .detail-eyebrow, .project-tags span) {
+  letter-spacing: 0;
+}
+
+html:lang(ko) :is(.hero-intro, .about-body > p, .project-main > p, .detail-intro, .quant-module p) {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+html:lang(ko) :is(.interest-name, .interest-trigger, .interest-detail-list, .music-work) {
+  letter-spacing: -0.015em;
+}
+
+html:lang(ko) :is(.lp-status, .lp-meta, .lp-panel p, .lp-chart-status, .lp-admin label) {
+  font-size: 0.875rem;
+}
+
+.language-control {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 20px;
+}
+
+.language-change {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 0.875rem/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.language-dialog {
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 24px 100px rgb(0 0 0 / 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  text-align: center;
+  word-break: keep-all;
+  line-height: 1.5;
+}
+
+.language-dialog::backdrop {
+  background: rgb(0 0 0 / 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.language-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.language-dialog p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.language-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.language-options button {
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.language-options button:hover {
+  background: var(--panel-2);
+}
+
+.language-options button[aria-pressed=true] {
+  border-color: var(--violet);
+}
+
+.language-dialog .language-hint {
+  margin-top: 20px;
+  font-size: 0.875rem;
+}
+
+:is(.language-change, .language-options button):focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 4px;
+}
+
+/* Native dialog fallback: still modal and keyboard-contained by language.js. */
+.language-dialog-fallback {
+  z-index: 10000;
+}
+
+.language-dialog-fallback::before {
+  position: fixed;
+  inset: -100vmax;
+  z-index: -1;
+  background: rgb(0 0 0 / 0.68);
+  content: "";
+}
+
+@media (max-width: 400px) {
+  .language-dialog { padding: 28px 24px; }
+  html:lang(ko) .contact-actions .button { padding-inline: 14px; }
+}

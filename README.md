@@ -1,6 +1,22 @@
 # Jongmin Park — Personal Website
 
-An English-language personal portfolio on GitHub Pages, built with plain HTML, CSS and JavaScript. Dark and light themes share the same layout. No frontend build step is required.
+A bilingual personal portfolio on GitHub Pages, built with plain HTML, CSS and JavaScript. English retains the original content and design. Korean uses curated copy and native system typography. Dark and light themes share the same layout. No frontend build step is required.
+
+## Language selection
+
+The first visit to any public page opens a compact English / 한국어 dialog. The choice
+is stored in `localStorage` as `jm-site-language` and shared across all pages. Use the
+language button above the footer to change it anytime. Escape keeps the current
+language. If storage is blocked, selection still works on the current page.
+
+`language-init.js` applies a saved language before styles load. `language.js` contains
+the reviewed Korean copy and translates text nodes and accessible labels without
+replacing page markup or event handlers. A scoped observer handles dynamic music and
+Live Lab messages. English originals are retained for lossless switching. When adding
+copy, add an exact English-to-Korean entry to `KO` and test both languages. Book and
+classical-work titles are localized; project names, Faker - the Goat, tickers, technical
+codes, financial values, links and form inputs remain unchanged. No translation API
+or font download is required for Korean; Apple devices use their installed system fonts.
 
 ## Public pages
 
@@ -33,6 +49,7 @@ node --check live-paper.js
 node tests/live-paper.test.cjs
 node tests/live-paper-history.test.cjs
 node tests/pipeline-core.test.js
+node --test tests/language.test.cjs
 python3 -m unittest discover -s cloud-run/tests
 ```
 

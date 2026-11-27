@@ -1,6 +1,7 @@
 /* Public presentation and authenticated commands only. The quant engine is never downloaded. */
 (function(){'use strict';
 const $=id=>document.getElementById(id),cfg=window.PIPELINE_CONFIG||{},symbols=['UPRO','SPXU','TQQQ','SQQQ'];
+const tr=text=>window.SiteI18n?.t(text)??text;
 const labels={UPRO:'S&P 500 · +3×',SPXU:'S&P 500 · −3×',TQQQ:'Nasdaq-100 · +3×',SQQQ:'Nasdaq-100 · −3×'};
 const charts=new Map();let interval='1m',fills=[],current=null,auth=null,admin=false,busy=false,runId=null,selectedModel=null,authEpoch=0;
 const usd=v=>Number.isFinite(v)?'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
@@ -42,15 +43,15 @@ function renderPerformance(){
  if(live.length&&current?.feed_status==='LIVE'&&Date.now()/1000-update<20&&Number.isFinite(current.nav)&&update>live.at(-1).at)live.push({at:update,index:base*current.nav/liveInitial,phase:'Observed live paper trading'});
  const all=[...historical,...live],drawHistory=performanceView==='live'?[]:historical,drawLive=live,visible=[...drawHistory,...drawLive];performancePoints=[];
  const ratio=window.devicePixelRatio||1,w=canvas.clientWidth||900,h=canvas.clientHeight||310;canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);const x=canvas.getContext('2d');x.setTransform(ratio,0,0,ratio,0,0);x.clearRect(0,0,w,h);
- const style=getComputedStyle(document.body),color=k=>style.getPropertyValue(k).trim();x.font='11px DM Mono,monospace';x.fillStyle=color('--lp-muted');
- if(!visible.length){x.fillText('Select Start to load replay and live history.',16,h/2);return}
+ const style=getComputedStyle(document.body),color=k=>style.getPropertyValue(k).trim();x.font=document.documentElement?.lang==='ko'?'12px sans-serif':'11px DM Mono,monospace';x.fillStyle=color('--lp-muted');
+ if(!visible.length){x.fillText(tr('Select Start to load replay and live history.'),16,h/2);return}
  let low=Math.min(...visible.map(p=>p.index)),high=Math.max(...visible.map(p=>p.index));const pad=Math.max((high-low)*.1,1);low-=pad;high+=pad;
  const begin=visible[0].at,end=Math.max(begin+60,visible.at(-1).at),px=t=>50+(t-begin)/(end-begin)*(w-68),py=v=>20+(high-v)/(high-low)*(h-60);
  for(let i=0;i<=4;i++){const n=low+(high-low)*i/4,yy=py(n);x.strokeStyle=color('--lp-line');x.beginPath();x.moveTo(50,yy);x.lineTo(w-18,yy);x.stroke();x.fillStyle=color('--lp-muted');x.fillText(n.toFixed(1),3,yy+4)}
  function line(rows,stroke){x.strokeStyle=stroke;x.lineWidth=1.8;x.beginPath();rows.forEach((p,i)=>{const xx=px(p.at),yy=py(p.index);if(i)x.lineTo(xx,yy);else x.moveTo(xx,yy);performancePoints.push({...p,x:xx,y:yy})});x.stroke()}
  line(drawHistory,color('--lp-history'));line(drawLive,color('--lp-green'));
  if(drawHistory.length&&drawLive.length){const a=historical.at(-1),b=live[0];x.setLineDash([5,5]);x.strokeStyle=color('--lp-muted');x.beginPath();x.moveTo(px(a.at),py(a.index));x.lineTo(px(b.at),py(b.index));x.stroke();x.setLineDash([])}
- if(live.length){const xx=px(live[0].at);x.setLineDash([3,5]);x.strokeStyle=color('--lp-muted');x.lineWidth=1;x.beginPath();x.moveTo(xx,15);x.lineTo(xx,h-35);x.stroke();x.setLineDash([]);x.fillStyle=color('--lp-muted');x.fillText('Live start',Math.max(50,Math.min(w-82,xx-70)),14)}
+ if(live.length){const xx=px(live[0].at);x.setLineDash([3,5]);x.strokeStyle=color('--lp-muted');x.lineWidth=1;x.beginPath();x.moveTo(xx,15);x.lineTo(xx,h-35);x.stroke();x.setLineDash([]);x.fillStyle=color('--lp-muted');x.fillText(tr('Live start'),Math.max(50,Math.min(w-82,xx-70)),14)}
  x.fillStyle=color('--lp-muted');x.fillText(new Date(begin*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),50,h-8);x.textAlign='right';x.fillText(new Date(end*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})+' NY',w-18,h-8);x.textAlign='left';
  $('lp-performance-summary').textContent=(historical.length?`Historical replay ${date(meta.simulation_start)} ~ ${date(meta.simulation_end)} NY · Return ${pct(meta.net_return)} · Fills ${meta.fills_count??0}${meta.risk_halted?' · Risk limit reached':''} · `:'Historical replay pending · ')+`Observed live return ${pct(current?.net_return)} · Linked index ${all.at(-1).index.toFixed(2)}${meta.data_gap_seconds>300?' · Includes a data gap between replay and live start':''}`;
 }
@@ -96,7 +97,7 @@ class Chart{
  draw(){
   const canvas=this.canvas,ratio=window.devicePixelRatio||1,w=canvas.clientWidth||600,h=canvas.clientHeight||280;canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);const x=canvas.getContext('2d');x.setTransform(ratio,0,0,ratio,0,0);x.clearRect(0,0,w,h);this.points=[];
   const style=getComputedStyle(document.body),color=k=>style.getPropertyValue(k).trim(),all=[...this.rows.values()].sort((a,b)=>a.start-b.start),count=Math.max(6,Math.floor((w-62)/this.spacing));this.offset=Math.min(this.offset,Math.max(0,all.length-6));
-  const end=all.length-this.offset,rows=all.slice(Math.max(0,end-count),end);if(!rows.length){x.fillStyle=color('--lp-muted');x.font='12px DM Mono,monospace';x.fillText('Waiting for real market data',16,h/2);return}
+  const end=all.length-this.offset,rows=all.slice(Math.max(0,end-count),end);if(!rows.length){x.fillStyle=color('--lp-muted');x.font=document.documentElement?.lang==='ko'?'14px sans-serif':'12px DM Mono,monospace';x.fillText(tr('Waiting for real market data'),16,h/2);return}
   const visibleFillPrices=fills.filter(f=>f.symbol===this.symbol&&Number.isFinite(f.price)&&f.at>=rows[0].start&&f.at<rows.at(-1).end).map(f=>f.price);let low=Math.min(...rows.map(b=>b.low),...visibleFillPrices),high=Math.max(...rows.map(b=>b.high),...visibleFillPrices);const pad=Math.max((high-low)*.1,high*.001);low-=pad;high+=pad;const y=p=>18+(high-p)/(high-low)*(h-55),left=12,step=(w-72)/rows.length;
   x.font='10px DM Mono,monospace';for(let i=0;i<=4;i++){const p=low+(high-low)*i/4,yy=y(p);x.strokeStyle=color('--lp-line');x.beginPath();x.moveTo(left,yy);x.lineTo(w-53,yy);x.stroke();x.fillStyle=color('--lp-muted');x.fillText(p.toFixed(2),w-49,yy+3)}
   const by=new Map();rows.forEach((b,i)=>{const xx=left+(i+.5)*step;by.set(b.start,xx);x.strokeStyle=x.fillStyle=color(b.close>=b.open?'--lp-green':'--lp-red');x.beginPath();x.moveTo(xx,y(b.high));x.lineTo(xx,y(b.low));x.stroke();x.fillRect(xx-Math.max(1,step*.32),Math.min(y(b.open),y(b.close)),Math.max(2,step*.64),Math.max(1,Math.abs(y(b.open)-y(b.close))))});
@@ -126,5 +127,6 @@ $('lp-stop').addEventListener('click',async()=>{try{await command('STOP',{})}cat
 $('lp-stage').addEventListener('click',async()=>{try{if(!selectedModel)throw Error('Select a candidate model JSON.');await command('STAGE_MODEL',{model:selectedModel,qualification_confirmed:$('lp-qualified').checked})}catch(e){message(e.message)}});
 $('lp-public-enable').addEventListener('click',async()=>{try{await command('SET_PUBLICATION',{enabled:$('lp-public-rights').checked,rights_confirmed:$('lp-public-rights').checked})}catch(e){message(e.message)}});
 window.addEventListener('resize',()=>{for(const c of charts.values())c.draw();renderPerformance()});window.addEventListener('site-theme-change',()=>{for(const c of charts.values())c.draw();renderPerformance()});
+window.addEventListener('site-language-change',()=>{for(const c of charts.values())c.draw();renderPerformance()});
 setInterval(poll,5000);status({status:'NOT_CONNECTED'});renderPerformance();poll();
 })();
