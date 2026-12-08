@@ -32,11 +32,16 @@
   transition: color 0.2s ease;
 }
 
-.essay-links a span {
+.essay-links a > [aria-hidden="true"] {
   flex: none;
   color: var(--mint);
   font-family: var(--mono);
   font-size: 0.8rem;
+}
+
+html[lang="en"] .essay-language[lang="ko"],
+html[lang="ko"] .essay-language[lang="en"] {
+  display: none;
 }
 
 .essay-contents,

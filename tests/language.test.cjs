@@ -118,8 +118,8 @@ test("all 33 book titles and all 13 classical works have Korean translations", (
   }
 });
 
-test("all four pages load the language bootstrap, shared stylesheet and deferred controller", () => {
-  for (const file of ["index.html", "testing-machine.html", "project-footprint.html", "quant-upcoming.html"]) {
+test("all public pages load the language bootstrap, shared stylesheet and deferred controller", () => {
+  for (const file of ["index.html", "testing-machine.html", "project-footprint.html", "quant-upcoming.html", "essays.html"]) {
     const html = fs.readFileSync(path.join(__dirname, "..", file), "utf8");
     for (const asset of ["language-init.js", "language.css", "language.js"]) assert.ok(html.includes(asset), `${file}: ${asset}`);
     assert.ok(html.indexOf("language.js") < html.indexOf('src="script.js'));
