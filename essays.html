@@ -20,7 +20,7 @@
     <script src="language-init.js?v=1"></script>
     <link rel="stylesheet" href="style.css?v=public-11" />
     <link rel="stylesheet" href="language.css?v=1" />
-    <link rel="stylesheet" href="essays.css" />
+    <link rel="stylesheet" href="essays.css?v=2" />
     <script src="language.js?v=2" defer></script>
     <script src="script.js?v=public-7" defer></script>
   </head>
@@ -42,8 +42,8 @@
 
     <main id="top" class="detail-main">
       <section class="detail-hero section-shell" aria-labelledby="essay-title">
-        <a class="detail-back" href="index.html#essays">← Quant Development</a>
-        <p class="detail-eyebrow"><span>03</span> Quant Development</p>
+        <a class="detail-back" href="index.html#essays"><span aria-hidden="true">←</span> Back to work</a>
+        <p class="detail-eyebrow"><span>03</span> Selected work</p>
         <h1 id="essay-title">Essays</h1>
         <p class="detail-intro">Essays and questions on artificial intelligence, art, and the future of human society.</p>
         <nav id="essay-contents" class="essay-contents" aria-label="Essay contents">
@@ -221,10 +221,17 @@
       </div>
     </main>
 
+    <div class="theme-control section-shell">
+      <label for="theme-toggle">
+        <input id="theme-toggle" type="checkbox" />
+        <span><strong>White mode</strong><small>Use a light palette across every page</small></span>
+      </label>
+    </div>
+
     <footer class="site-footer section-shell">
       <a class="wordmark" href="index.html"><span>JM</span><span class="wordmark-dot">.</span></a>
       <p>© <span id="year">2026</span> Jongmin Park</p>
-      <p>QUANT DEVELOPMENT · SEOUL</p>
+      <p>DESIGNED FOR THE WEB · SEOUL</p>
     </footer>
   </body>
 </html>

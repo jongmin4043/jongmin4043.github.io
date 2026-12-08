@@ -1,9 +1,10 @@
-.quant-module.essay-module {
-  transform: none;
+.project-essays .project-main {
+  grid-column: 2 / -1;
+  max-width: 46rem;
 }
 
-.essay-module h4 a:hover,
-.essay-module h4 a:focus-visible,
+.project-essays h3 a:hover,
+.project-essays h3 a:focus-visible,
 .essay-links a:hover,
 .essay-links a:focus-visible,
 .essay-prose a:hover {
