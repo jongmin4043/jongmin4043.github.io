@@ -1,0 +1,135 @@
+.quant-module.essay-module {
+  transform: none;
+}
+
+.essay-module h4 a:hover,
+.essay-module h4 a:focus-visible,
+.essay-links a:hover,
+.essay-links a:focus-visible,
+.essay-prose a:hover {
+  color: var(--mint);
+}
+
+.essay-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.essay-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  transition: color 0.2s ease;
+}
+
+.essay-links a span {
+  flex: none;
+  color: var(--mint);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.essay-contents,
+.essay-reading {
+  max-width: 46rem;
+}
+
+.essay-contents {
+  margin-top: 2rem;
+}
+
+.essay-section {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.essay-section h2 {
+  margin: 0 0 1.6rem;
+  font-size: clamp(1.8rem, 4vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.essay-links a:lang(ko),
+.essay-section h2:lang(ko),
+.essay-prose:lang(ko) {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.essay-prose {
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.essay-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.essay-prose .essay-source,
+.essay-upcoming p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.essay-prose .essay-source {
+  font-size: 0.9rem;
+}
+
+.essay-topic {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--violet);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.essay-prose h3 {
+  margin: 2.75rem 0 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.essay-prose h4 {
+  margin: 1.65rem 0 0.4rem;
+  font-size: 1.08rem;
+  font-weight: 650;
+}
+
+.essay-questions {
+  margin: 0;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1px solid var(--line);
+  list-style: none;
+}
+
+.essay-questions li + li {
+  margin-top: 0.3rem;
+}
+
+.essay-prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.essay-upcoming .detail-back {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .essay-links {
+    grid-template-columns: 1fr;
+  }
+}
