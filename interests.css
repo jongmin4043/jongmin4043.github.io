@@ -119,14 +119,6 @@
   overflow-wrap: anywhere;
 }
 
-.interest-reading-status {
-  display: block;
-  margin-top: 3px;
-  color: var(--mint);
-  font-family: var(--mono);
-  font-size: 0.65rem;
-}
-
 .interest-popover-small {
   width: 160px;
 }

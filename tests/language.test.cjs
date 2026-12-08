@@ -108,13 +108,22 @@ test("English is an exact identity, including whitespace, metadata, titles, and 
   assert.equal(translate(" \n Favorite books  ", "ko"), " \n 좋아하는 책  ");
 });
 
-test("all 33 book titles and all 13 classical works have Korean translations", () => {
+test("book entries are localized and classical works keep their catalogued titles", () => {
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  for (const [id, count] of [["books-popover", 33], ["music-popover", 13]]) {
-    const part = html.slice(html.indexOf(`id="${id}"`)).split("</ul>")[0];
-    const titles = [...part.matchAll(/<li>([^<]+)/g)].map((m) => m[1].trim().replaceAll("&amp;", "&"));
-    assert.equal(titles.length, count);
-    for (const title of titles) assert.match(translate(title, "ko"), /[가-힣]/, title);
+  const books = html.slice(html.indexOf('id="books-popover"')).split("</ul>")[0];
+  const bookTitles = [...books.matchAll(/<li>([^<]+)<\/li>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
+  assert.equal(bookTitles.length, 34);
+  assert.doesNotMatch(books, /Currently reading/);
+  assert.ok(bookTitles.includes("The Myth of Sisyphus - Albert Camus"));
+  for (const title of bookTitles) assert.match(translate(title, "ko"), /[가-힣]/, title);
+
+  const works = html.slice(html.indexOf('id="music-popover"')).split("</ul>")[0];
+  const entries = [...works.matchAll(/<li>\s*<span lang="en" translate="no">([^<]+)<\/span> — <span>([^<]+)<\/span>\s*<\/li>/g)];
+  assert.equal(entries.length, 16);
+  assert.equal(entries.length, [...works.matchAll(/<li>/g)].length);
+  for (const [, title, composer] of entries) {
+    assert.match(title, /\b(?:Op|S)\. \d+/, title);
+    assert.match(translate(composer, "ko"), /[가-힣]/, composer);
   }
 });
 

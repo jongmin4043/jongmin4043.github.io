@@ -13,10 +13,11 @@ language. If storage is blocked, selection still works on the current page.
 the reviewed Korean copy and translates text nodes and accessible labels without
 replacing page markup or event handlers. A scoped observer handles dynamic music and
 Live Lab messages. English originals are retained for lossless switching. When adding
-copy, add an exact English-to-Korean entry to `KO` and test both languages. Book and
-classical-work titles are localized; project names, Faker - the Goat, tickers, technical
-codes, financial values, links and form inputs remain unchanged. No translation API
-or font download is required for Korean; Apple devices use their installed system fonts.
+copy, add an exact English-to-Korean entry to `KO` and test both languages. Book titles
+and composer names are localized. Favorite classical works use the same catalogued
+titles in both languages. Project names, Faker - the Goat, tickers, technical codes,
+financial values, links and form inputs keep their existing values. No translation API
+or font download is required for Korean. Apple devices use their installed system fonts.
 
 ## Public pages
 
